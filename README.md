@@ -2,6 +2,8 @@
 
 **[English](#english)** · **[中文](#中文)**
 
+**User Manual / 用户手册:** [docs/USER_MANUAL.md](docs/USER_MANUAL.md) — full bilingual guide (install, API keys, run, Workspace / Batch / Studio / Voices / History / Settings, language switch, troubleshooting).
+
 ---
 
 <a id="english"></a>
@@ -9,6 +11,8 @@
 ## English
 
 VoxWeaver Studio is a local voice production WebUI that combines **Fish Audio** (`s2.1-pro-free`) and **DeepSeek** (`deepseek-v4-flash` / `deepseek-v4-pro`) for AI text optimization, multi-role scripting, voice cloning, batch TTS, and ffmpeg audio merging.
+
+Full step-by-step instructions: **[User Manual (English + 中文)](docs/USER_MANUAL.md)**.
 
 ### Features
 
@@ -233,6 +237,8 @@ Local development tool — comply with Fish Audio and DeepSeek terms of service.
 ## 中文
 
 VoxWeaver Studio 是本地语音制作 WebUI，整合 **Fish Audio**（`s2.1-pro-free`）与 **DeepSeek**（`deepseek-v4-flash` / `deepseek-v4-pro`），支持 AI 文本优化、多角色分镜、音色克隆、批量 TTS 与 ffmpeg 音频合并。
+
+完整安装与使用步骤见：**[用户手册（中英双语）](docs/USER_MANUAL.md)**。
 
 ### 功能
 

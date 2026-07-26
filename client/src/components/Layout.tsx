@@ -19,8 +19,11 @@ export function Layout() {
     <div className="app-shell">
       <PendingAudioGuard />
       <aside className="sidebar">
-        <h1>{t("app.title")}</h1>
-        <nav>
+        <div className="sidebar-brand">
+          <h1>{t("app.title")}</h1>
+          <p className="sidebar-tagline">Studio</p>
+        </div>
+        <nav aria-label="Primary">
           {navKeys.map((link) => (
             <NavLink
               key={link.to}
