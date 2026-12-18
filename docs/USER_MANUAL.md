@@ -218,6 +218,30 @@ The server also loads `.env.local` if present (overrides / supplements). Keys ar
 
 ## 5. Running the application
 
+### 5.0 One-click activate (recommended)
+
+**macOS:** double-click **`Start VoxWeaver.command`** in the project root (first time: right-click → **Open** if macOS blocks it).
+
+Or:
+
+```bash
+pnpm activate
+# equivalent: bash scripts/activate.sh
+```
+
+Behavior:
+
+1. Loads Node / pnpm from nvm, Homebrew, or corepack  
+2. Runs `pnpm install` if `node_modules` is missing  
+3. Starts the full dev stack (or reuses it if already up)  
+4. Waits until the UI answers on port **5173**  
+5. Opens **http://localhost:5173** in your default browser  
+
+Stop: **Ctrl+C** in the launcher window, or `pnpm stop`.
+
+**Important:** In development, the app UI is **http://localhost:5173**.  
+Port **3001** is the API only — a blank page at `http://localhost:3001` is expected during `pnpm dev`. Use `pnpm build && pnpm start` only when you want a single URL on 3001.
+
 ### 5.1 Development mode (hot reload)
 
 Recommended while developing or daily local use:
@@ -225,6 +249,7 @@ Recommended while developing or daily local use:
 ```bash
 cp .env.example .env   # once; then edit keys
 pnpm dev
+# or one-click: pnpm activate
 ```
 
 What `pnpm dev` does (root script):
@@ -876,6 +901,24 @@ CLIENT_URL=http://localhost:5173
 
 ## 5. 运行应用
 
+### 5.0 一键启动（推荐）
+
+**macOS：** 在项目根目录双击 **`Start VoxWeaver.command`**（首次若系统拦截：右键 → **打开**）。
+
+或：
+
+```bash
+pnpm activate
+# 等同：bash scripts/activate.sh
+```
+
+行为：加载 Node/pnpm → 必要时安装依赖 → 启动开发栈（已运行则复用）→ 等待 **5173** 就绪 → 打开 **http://localhost:5173**。
+
+停止：启动窗口 **Ctrl+C**，或 `pnpm stop`。
+
+**重要：** 开发模式下界面地址是 **http://localhost:5173**。  
+**3001** 只是 API；`http://localhost:3001` 白屏是正常现象。若需要单端口访问，使用 `pnpm build && pnpm start` 后再打开 3001。
+
 ### 5.1 开发模式（热更新）
 
 日常本地使用推荐：
@@ -883,6 +926,7 @@ CLIENT_URL=http://localhost:5173
 ```bash
 cp .env.example .env   # 首次；随后编辑密钥
 pnpm dev
+# 或一键：pnpm activate
 ```
 
 根目录 `pnpm dev` 会：

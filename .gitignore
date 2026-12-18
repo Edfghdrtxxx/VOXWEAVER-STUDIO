@@ -21,6 +21,8 @@ temp/*
 
 # Logs & diagnostics
 *.log
+.voxweaver-dev.pid
+.voxweaver-dev.log
 npm-debug.log*
 pnpm-debug.log*
 package-lock.json

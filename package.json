@@ -5,6 +5,8 @@
   "packageManager": "pnpm@11.9.0",
   "scripts": {
     "dev": "pnpm -F @voxweaver/shared build && concurrently \"pnpm -F @voxweaver/shared dev\" \"pnpm -F @voxweaver/server dev\" \"pnpm -F @voxweaver/client dev\"",
+    "activate": "bash scripts/activate.sh",
+    "stop": "bash scripts/stop.sh",
     "build": "pnpm -F @voxweaver/shared build && pnpm -F @voxweaver/server build && pnpm -F @voxweaver/client build",
     "start": "pnpm -F @voxweaver/server start",
     "test": "pnpm -F @voxweaver/shared test && pnpm -F @voxweaver/server test && pnpm -F @voxweaver/client test",

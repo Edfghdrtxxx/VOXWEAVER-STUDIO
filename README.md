@@ -83,7 +83,29 @@ pnpm -F @voxweaver/shared build
 
 Verify: `ffmpeg -version`
 
-### Start Frontend and Backend
+### One-click start (recommended)
+
+**macOS:** double-click **`Start VoxWeaver.command`** in the project folder (first time: right-click → Open if Gatekeeper blocks it).
+
+Or from a terminal:
+
+```bash
+pnpm activate
+# same as: bash scripts/activate.sh
+```
+
+What it does:
+
+1. Loads Node/pnpm (nvm / Homebrew / corepack)
+2. Installs deps if needed, starts the full dev stack
+3. Waits until the **UI** is ready
+4. Opens **[http://localhost:5173](http://localhost:5173)** in your browser (not `:3001`)
+
+If the stack is already running, it only reopens the UI. Stop with **Ctrl+C** in the launcher window, or `pnpm stop`.
+
+> **Do not use `http://localhost:3001` during `pnpm dev`.** Port 3001 is the API; a blank page there is normal. The app UI is always **5173** in development.
+
+### Start Frontend and Backend (manual)
 
 Development (hot reload):
 
@@ -92,10 +114,10 @@ cp .env.example .env   # then edit with your keys
 pnpm dev
 ```
 
-- Frontend: [http://localhost:5173](http://localhost:5173)
+- Frontend (UI): [http://localhost:5173](http://localhost:5173)
 - Backend API: [http://localhost:3001/api](http://localhost:3001/api)
 
-Production-style (serve built client from Express):
+Production-style (serve built client from Express — single URL):
 
 ```bash
 pnpm build
@@ -308,7 +330,22 @@ pnpm -F @voxweaver/shared build
 
 验证：`ffmpeg -version`
 
-### 启动前后端
+### 一键启动（推荐）
+
+**macOS：** 在项目目录双击 **`Start VoxWeaver.command`**（首次若被拦截：右键 → 打开）。
+
+或在终端：
+
+```bash
+pnpm activate
+# 等同于：bash scripts/activate.sh
+```
+
+会自动启动开发栈并打开 **[http://localhost:5173](http://localhost:5173)**。已在运行时只打开浏览器。停止：启动窗口 **Ctrl+C**，或 `pnpm stop`。
+
+> **开发模式下不要只打开 `http://localhost:3001`。** 3001 是 API，白屏正常；界面始终在 **5173**。
+
+### 启动前后端（手动）
 
 开发模式（热更新）：
 
@@ -317,10 +354,10 @@ cp .env.example .env   # 编辑填入密钥
 pnpm dev
 ```
 
-- 前端：[http://localhost:5173](http://localhost:5173)
+- 前端（界面）：[http://localhost:5173](http://localhost:5173)
 - 后端 API：[http://localhost:3001/api](http://localhost:3001/api)
 
-生产式启动（Express 托管构建后的前端）：
+生产式启动（Express 托管构建后的前端，单端口）：
 
 ```bash
 pnpm build
